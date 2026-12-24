@@ -30,5 +30,6 @@ Os dados da REV05 estão embutidos nas páginas. Nenhuma nota IEGM nova (i-Fisca
 - `src/page.html`: modelo da página (estilos, textos e script), com os marcadores `/*DATA*/[]` e `/*REGIONAL*/[]`.
 - `src/data/rev05.json`: os 25 indicadores da Matriz REV05 (dados brutos e níveis dos 8 municípios).
 - `src/data/regional.json`: os 48 municípios acima de 50 mil habitantes (população e notas do IEGM).
-- `src/data/iegm/`: exportações CSV do painel IEGM Brasil usadas na página.
+- `src/data/iegm/`: exportações CSV do painel IEGM Brasil. A página usa hoje o exercício 2024 (TCE-TO: 2023 parcial); os arquivos `*_2025.csv` trazem o exercício 2025.
+- `src/coleta_iegm.py`: baixa as notas por município dos Dados abertos do painel (arquivo “Geral dos municípios”) e grava `src/data/iegm/IEGM_<TRIBUNAL>_<ANO>.csv` no formato da exportação do painel. Uso: `python3 src/coleta_iegm.py 2025 TCEMT TCEMS TCMGO TCETO`.
 - `src/build.py`: monta `index.html` e `publicada/icsmp-iegm.html`. Rode `python3 src/build.py` depois de editar qualquer arquivo de `src/`.
